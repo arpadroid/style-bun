@@ -1,6 +1,7 @@
 /**
  * @jest-environment node
  */
+import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, jest } from '@jest/globals';
 import path from 'path';
 import ThemesBundler from './themesBundler.mjs';
 
@@ -66,6 +67,7 @@ describe('ThemesBundler', () => {
     });
 
     it('uses themePath to load themes', async () => {
+        const errorLog = jest.spyOn(console, 'error').mockImplementation(() => {});
         const bundler = new ThemesBundler({
             themesPath: basePath,
             patterns: [cwd + '/demo/css/components/**/*'],
@@ -78,6 +80,10 @@ describe('ThemesBundler', () => {
         const mobileConfig = bundler.themes.find(t => t.getName() === 'mobile')?.fileConfig;
         expect(mobileConfig).toBeDefined();
         expect(mobileConfig.extension).toBe('css');
+        expect(errorLog).toHaveBeenCalledWith(
+            expect.stringContaining("🚫 Failed to load config file for theme 'invalid-config'"),
+            expect.anything()
+        );
     });
 
     describe('Minification', () => {
@@ -274,7 +280,7 @@ describe('ThemesBundler', () => {
         });
 
         it('skips invalid theme paths during initialization', () => {
-            const consoleSpy = jest.spyOn(console, 'log').mockImplementation();
+            const consoleSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
 
             const invalidBundler = new ThemesBundler({
                 themes: [{ path: basePath + '/default' }, { path: '/non/existent/theme/path' }]
@@ -293,6 +299,11 @@ describe('ThemesBundler', () => {
         /** @type {ThemesBundler} */
         let bundler;
 
+        beforeEach(() => {
+            // Watch callbacks and timer-based polling require real timers.
+            jest.useRealTimers();
+        });
+
         beforeEach(async () => {
             bundler = new ThemesBundler({
                 exportPath: outputDir + '/test-output',
@@ -305,6 +316,7 @@ describe('ThemesBundler', () => {
 
         afterEach(async () => {
             await bundler.cleanup();
+            jest.useFakeTimers();
         });
 
         afterAll(async () => {

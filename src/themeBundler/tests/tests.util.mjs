@@ -2,7 +2,7 @@
  * @typedef {import('../themeBundler.mjs').default} ThemeBundler
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
-import { expect } from '@jest/globals';
+import { expect, jest } from '@jest/globals';
 import { join } from 'path';
 
 export const demoDir = join(process.cwd(), 'demo');

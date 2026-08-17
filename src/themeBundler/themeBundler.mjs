@@ -7,6 +7,7 @@
 import { glob } from 'glob';
 import PATH from 'path';
 import fs, { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'fs';
+import { createRequire } from 'node:module';
 
 import yargs from 'yargs';
 import { hideBin } from 'yargs/helpers';
@@ -244,6 +245,7 @@ class ThemeBundler {
      */
     hasSassSupport(packageName = 'sass') {
         try {
+            const require = createRequire(import.meta.url);
             require.resolve(packageName);
             return true;
         } catch {

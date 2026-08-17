@@ -53,20 +53,24 @@
         "url": "https://github.com/arpadroid/style-bun/issues"
     },
     "scripts": {
-        "build": "tsc",
         "build:dev": "node ./demo/bundle.js",
         "build:demo": "node ./demo/bundle.js --mode=production --verbose=true",
-        "clean:install": "npm run clean && npm install",
-        "clean": "rm -rf ./dist ./node_modules package-lock.json && npm i",
         "demo": "npm run build:dev & npm run start:demo",
         "dev": "npm run demo",
         "lint": "eslint src/**/*.{js,mjs}",
         "prepublishOnly": "npm run test && npm run lint && npm run build:demo",
         "start:demo": "browser-sync start --server demo --files 'demo/**/*' --port 8080 --startPath /demo.html --no-notify",
         "start": "npm run demo",
-        "test:coverage": "npm run test -- --coverage",
-        "test:watch": "npm run test -- --watch",
-        "test": "NODE_OPTIONS='--no-warnings ' jest"
+        "build": "arpadroid-build --minify",
+        "test": "arpadroid-test --jest",
+        "test:watch": "npm test -- --watch",
+        "t": "npm test -- --slim",
+        "t:w": "npm test -- --watch",
+        "test:coverage": "npm test -- --coverage",
+        "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist",
+        "clean": "arpadroid-clean",
+        "check:types": "arpadroid-check-types",
+        "initialize": "arpadroid-initialize"
     },
     "license": "MIT",
     "engines": {
@@ -74,28 +78,16 @@
         "npm": ">=10.0.0"
     },
     "devDependencies": {
-        "@babel/preset-env": "^7.29.2",
-        "@eslint/js": "^10.0.1",
-        "@jest/globals": "^30.3.0",
-        "@types/jest": "^30.0.0",
-        "@types/node": "^25.5.0",
-        "babel-jest": "^30.3.0",
-        "browser-sync": "^3.0.4",
-        "eslint": "^10.0.3",
-        "globals": "^17.4.0",
-        "jest": "^30.3.0",
-        "prettier": "^3.8.1",
-        "sass": "^1.98.0",
-        "typescript": "^5.9.3"
+        "@arpadroid/module": "file:../module",
+        "@babel/preset-env": "^8.0.2",
+        "sass": "^1.102.0",
+        "typescript": "^7.0.2"
     },
     "dependencies": {
         "chokidar": "^5.0.0",
         "glob": "^13.0.6",
-        "lightningcss": "^1.32.0",
-        "yargs": "^17.7.2"
-    },
-    "peerDependencies": {
-        "sass": "^1.77.0"
+        "lightningcss": "^1.33.0",
+        "yargs": "^18.1.0"
     },
     "peerDependenciesMeta": {
         "sass": {

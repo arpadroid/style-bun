@@ -1,4 +1,5 @@
 const config = {
+    buildType: 'library',
     buildTypes: true,
     buildStyles: false,
     buildJS: false,

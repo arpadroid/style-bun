@@ -6,7 +6,7 @@ import path from 'path';
 import ThemeBundler from '../themeBundler.mjs';
 import { verifyOutput, demoDir, testDir, defaultThemeDir, themesDir } from './tests.util.mjs';
 import { initializeTest, commonThemeFile, clearFileChanges } from './tests.util.mjs';
-import { jest } from '@jest/globals';
+import { jest, describe, beforeAll, it, test, expect, beforeEach, afterEach, afterAll } from '@jest/globals';
 const outputDir = path.join(testDir, 'output');
 
 const defaultConfig = {
@@ -20,6 +20,8 @@ describe('ThemeBundler', () => {
     /** @type {ThemeBundler} */
     let theme;
     beforeAll(async () => {
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'log').mockImplementation(() => {});
         await initializeTest();
 
         // Create theme instance
@@ -139,6 +141,12 @@ describe('ThemeBundler', () => {
         let outputFile = '';
         /** @type {ThemeBundler} */
         let _theme;
+
+        beforeEach(() => {
+            // Watcher-driven tests require real timers for chokidar callbacks and polling delays.
+            jest.useRealTimers();
+        });
+
         beforeEach(async () => {
             _theme = new ThemeBundler({
                 ...defaultConfig
@@ -158,13 +166,14 @@ describe('ThemeBundler', () => {
         afterEach(async () => {
             await _theme.cleanup();
             await clearFileChanges();
+            jest.useFakeTimers();
         });
 
         const changeContent = '.dummy-change{color:componentDummyColor}';
 
         it('Makes a change to a component file, verifies output files for changes and callback invocation.', async () => {
             const changeFile = path.join(demoDir, 'components', 'button', 'styles', 'button.default.css');
-            await verifyOutput(theme, outputFile, spy, changeFile, changeContent);
+            await verifyOutput(_theme, outputFile, spy, changeFile, changeContent);
         });
 
         /**
@@ -173,7 +182,7 @@ describe('ThemeBundler', () => {
          */
         it('Makes a change to a theme file, verifies output files for changes and callback invocation.', async () => {
             const changeFile = path.join(defaultThemeDir, 'main/main.css');
-            await verifyOutput(theme, outputFile, spy, changeFile, changeContent);
+            await verifyOutput(_theme, outputFile, spy, changeFile, changeContent);
         });
     });
     // #endregion

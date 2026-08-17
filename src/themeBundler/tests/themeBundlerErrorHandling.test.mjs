@@ -1,14 +1,14 @@
 import { join } from 'path';
 import ThemeBundler from '../themeBundler.mjs';
 import { defaultConfig, demoDir, initializeTest, outputDir, themesDir } from './tests.util.mjs';
-import { jest } from '@jest/globals';
+import { jest, describe, beforeAll, it, test, expect } from '@jest/globals';
 
 describe('Error handling', () => {
     beforeAll(async () => {
         await initializeTest();
     });
     it('Throws an error if the theme path does not exist', async () => {
-        const consoleSpy = jest.spyOn(console, 'error');
+        const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
         const theme = new ThemeBundler({ ...defaultConfig, path: '/invalid/path/to/theme' });
         expect(consoleSpy).toHaveBeenCalledWith(expect.stringContaining('Invalid path in theme config'));
         consoleSpy.mockRestore();
@@ -17,7 +17,7 @@ describe('Error handling', () => {
     });
 
     it('Throws an error if the theme does not have a configuration file', async () => {
-        const consoleSpy = jest.spyOn(console, 'error');
+        const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});;
         const theme = new ThemeBundler({ ...defaultConfig, path: demoDir });
         expect(consoleSpy).toHaveBeenCalledWith(
             expect.stringContaining(" Config file not found for theme 'demo'")
@@ -44,7 +44,7 @@ describe('Error handling', () => {
     });
 
     it('Throws an error if the common theme file does not exist', async () => {
-        const consoleSpy = jest.spyOn(console, 'error');
+        const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});;
         const theme = new ThemeBundler({
             ...defaultConfig,
             commonThemeFile: join(demoDir, 'nonexistent-common.css')
@@ -58,7 +58,7 @@ describe('Error handling', () => {
     });
 
     it('Throws an error if the base theme does not exist', async () => {
-        const consoleSpy = jest.spyOn(console, 'error');
+        const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {});;
         const theme = new ThemeBundler({
             ...defaultConfig,
             baseTheme: join(demoDir, 'nonexistent-base-theme')
@@ -71,7 +71,7 @@ describe('Error handling', () => {
     });
 
     it('Throws warning when bundling if scss is not installed', async () => {
-        const consoleSpy = jest.spyOn(console, 'warn');
+        const consoleSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});;
 
         const theme = new ThemeBundler({
             ...defaultConfig,
@@ -88,7 +88,7 @@ describe('Error handling', () => {
     });
 
     test('writeStyles throws a warning if there are no styles to write', async () => {
-        const consoleSpy = jest.spyOn(console, 'warn');
+        const consoleSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});;
         const theme = new ThemeBundler({
             path: join(themesDir, 'empty'),
             patterns: [],

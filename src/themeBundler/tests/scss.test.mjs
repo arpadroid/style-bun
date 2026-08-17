@@ -4,7 +4,7 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import ThemeBundler from '../themeBundler.mjs';
-import { jest } from '@jest/globals';
+import { jest, describe, beforeAll, afterAll, it, expect } from '@jest/globals';
 import path from 'node:path';
 
 const demoDir = path.join(process.cwd(), 'demo');
@@ -18,6 +18,9 @@ describe('SCSS theme', () => {
     let scssTheme;
     const warnSpy = jest.spyOn(console, 'warn');
     beforeAll(async () => {
+        jest.spyOn(console, 'warn').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+
         scssTheme = new ThemeBundler({
             path: scssThemeDir,
             extension: 'scss',

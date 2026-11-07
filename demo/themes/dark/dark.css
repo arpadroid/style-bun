@@ -1,6 +1,6 @@
 :root {
     /* Grayscale inversion */
-    --grey-0: #000000;
+    --grey-0: #000;
     --grey-5: #050505;
     --grey-10: #0a0a0a;
     --grey-20: #101010;
@@ -20,7 +20,7 @@
     --grey-550: #9a9a9a;
     --grey-600: #afafaf;
     --grey-650: #c4c4c4;
-    --grey-700: #bbbbbb;
+    --grey-700: #bbb;
     --grey-750: #c4c4c4;
     --grey-800: #c9c9c9;
     --grey-850: #d6d6d6;
@@ -30,14 +30,12 @@
     --grey-980: #f9f9f9;
     --grey-990: #f4f4f4;
     --grey-995: #fafafa;
-
     --color-background: var(--grey-100);
     --border-color: var(--grey-250);
     --border-dark-color: var(--grey-150);
     --border-light-color: var(--grey-100);
-    --overlay: rgba(26, 26, 26, 0.9);
-    --overlay-light: rgba(28, 28, 28, 0.5);
-
+    --overlay: rgb(26 26 26 / 90%);
+    --overlay-light: rgb(28 28 28 / 50%);
     --color-primary: #2a8cef;
     --search-hilight: var(--yellow);
     --color-error-bg: var(--grey-150);

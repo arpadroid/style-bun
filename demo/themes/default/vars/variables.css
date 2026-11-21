@@ -1,17 +1,17 @@
 :root {
     --main-bg-color: brown;
-    --box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.2);
-    --max-page-width: 1600px;
+    --box-shadow: 0 0 0.3125rem 0 rgb(0 0 0 / 20%);
+    --max-page-width: 100rem;
     --striped-area: repeating-linear-gradient(
         45deg,
         var(--grey-50),
-        var(--grey-50) 10px,
-        var(--color-background) 10px,
-        var(--color-background) 20px
+        var(--grey-50) 0.625rem,
+        var(--color-background) 0.625rem,
+        var(--color-background) 1.25rem
     );
-    --striped-area-outline: 2px solid var(--grey-50);
-    --striped-area-border: 2px solid var(--color-background);
-    --comboBox-shadow: rgba(99, 99, 99, 0.5) 0px 2px 8px 0px;
+    --striped-area-outline: 0.125rem solid var(--grey-50);
+    --striped-area-border: 0.125rem solid var(--color-background);
+    --comboBox-shadow: rgb(99 99 99 / 50%) 0rem 0.125rem 0.5rem 0rem;
     --theme-transition-speed: 0.4s;
     --theme-transition:
         background-color var(--theme-transition-speed) ease-out, color var(--theme-transition-speed) ease-out,

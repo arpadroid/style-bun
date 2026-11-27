@@ -79,15 +79,15 @@
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
-        "@babel/preset-env": "^8.0.2",
-        "sass": "^1.102.0",
+        "@babel/preset-env": "^8.0.7",
+        "sass": "^1.108.2",
         "typescript": "^7.0.2"
     },
     "dependencies": {
         "chokidar": "^5.0.0",
-        "glob": "^13.0.6",
+        "glob": "^14.0.6",
         "lightningcss": "^1.33.0",
-        "yargs": "^18.1.0"
+        "yargs": "^18.2.0"
     },
     "peerDependenciesMeta": {
         "sass": {

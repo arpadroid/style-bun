@@ -21,6 +21,8 @@ const MODE = argv.mode === 'production' ? 'production' : 'development';
 const VERBOSE = argv.verbose;
 
 class ThemeBundler {
+    /** @type {ThemeBundlerConfigType} */
+    _config = {};
     /** @type {import('chokidar').FSWatcher[]} */
     watchers = [];
 

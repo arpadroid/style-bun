@@ -6,11 +6,11 @@
     "version": "1.0.0",
     "exports": {
         ".": {
-            "types": "./dist/@types/types.compiled.d.ts",
+            "types": "./src/types.d.ts",
             "import": "./src/index.mjs"
         },
         "./themesBundler": {
-            "types": "./dist/@types/themesBundler.compiled.d.ts",
+            "types": "./src/themesBundler/themesBundler.types.d.ts",
             "import": "./src/themesBundler/themesBundler.mjs"
         }
     },
@@ -80,14 +80,14 @@
     "devDependencies": {
         "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5",
-        "sass": "^1.108.2",
-        "typescript": "^7.0.2"
+        "sass": "^1.109.0",
+        "typescript": "^7.1.2"
     },
     "dependencies": {
         "chokidar": "^5.0.0",
-        "glob": "^14.0.7",
+        "glob": "^14.0.9",
         "lightningcss": "^1.33.0",
-        "yargs": "^18.2.0"
+        "yargs": "^18.2.1"
     },
     "peerDependenciesMeta": {
         "sass": {

@@ -1,4 +1,3 @@
-import ThemeBundler from '../themeBundler/themeBundler.mjs';
 import { ThemeBundlerConfigType } from '../themeBundler/themeBundler.types.js';
 
 /**
@@ -68,4 +67,7 @@ export type StyleUpdateCallbackPayloadType = {
     targetFile?: string;
 };
 
-export type StyleUpdateCallbackType = (payload: StyleUpdateCallbackPayloadType, theme: ThemeBundler) => void;
+export type StyleUpdateCallbackType = (
+    payload: StyleUpdateCallbackPayloadType,
+    theme: any
+) => void;

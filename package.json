@@ -3,7 +3,7 @@
     "description": "A stylesheet bundler for multi-theme applications focusing on scalability and developer experience.",
     "author": "Andres Vaquero / @arpadroid",
     "type": "module",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "publishConfig": {
         "access": "public"
     },
@@ -11,7 +11,7 @@
     "exports": {
         "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
-            "types": "./dist/@types/index.d.mts",
+            "types": "./dist/@types/types.compiled.d.ts",
             "import": "./src/index.mjs"
         },
         "./themesBundler": {
@@ -20,7 +20,7 @@
         }
     },
     "main": "./src/index.mjs",
-    "types": "./dist/@types/index.d.mts",
+    "types": "./dist/@types/types.compiled.d.ts",
     "files": [
         "src/index.mjs",
         "src/arpadroid.config.js",
@@ -32,7 +32,6 @@
         "!dist/@types/**/*.test.d.mts",
         "!dist/@types/**/*.test.d.mts.map",
         "!dist/@types/**/tests/**",
-        "!dist/@types/types.compiled.d.ts",
         "!dist/@types/types.d.ts",
         "docs/CHANGELOG.md",
         "README.md",

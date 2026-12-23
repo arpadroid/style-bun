@@ -2,10 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/0.0.1/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - 2025-12-18
+## [0.0.1] - 2025-12-18
 
 ### 🎉 Initial Stable Release
 
@@ -45,7 +45,7 @@ First production-ready release of Style Bun - a powerful stylesheet bundler for 
 
 ### 🎯 API Stability
 
-This 1.0.0 release marks API stability. Future changes will follow semantic versioning:
+This 0.0.1 release marks the first stable version. Future changes will follow semantic versioning:
 - Patch releases (1.0.x) - Bug fixes only
 - Minor releases (1.x.0) - New features, backward compatible
 - Major releases (x.0.0) - Breaking changes

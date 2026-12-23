@@ -1,23 +1,40 @@
 {
     "name": "@arpadroid/style-bun",
-    "description": "A stylesheet bundler for multi-theme applications focusing on scalability and DX. Bundle modular stylesheets into themes with automatic compilation, minification, and live reload support.",
-    "author": "Andres Vaquero (@arpadroid) <web.andresvaquero@gmail.com> ",
+    "description": "A stylesheet bundler for multi-theme applications focusing on scalability and developer experience.",
+    "author": "Andres Vaquero / @arpadroid",
     "type": "module",
-    "version": "1.0.0",
+    "version": "0.0.1",
+    "publishConfig": {
+        "access": "public"
+    },
+    "sideEffects": false,
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
-            "types": "./src/types.d.ts",
+            "types": "./dist/@types/index.d.mts",
             "import": "./src/index.mjs"
         },
         "./themesBundler": {
-            "types": "./src/themesBundler/themesBundler.types.d.ts",
+            "types": "./dist/@types/themesBundler/themesBundler.d.mts",
             "import": "./src/themesBundler/themesBundler.mjs"
         }
     },
     "main": "./src/index.mjs",
-    "types": "./src/types.d.ts",
+    "types": "./dist/@types/index.d.mts",
     "files": [
-        "src/",
+        "src/index.mjs",
+        "src/arpadroid.config.js",
+        "src/themeBundler/themeBundler.mjs",
+        "src/themesBundler/themesBundler.mjs",
+        "dist/@types/",
+        "!dist/@types/arpadroid.config.d.ts",
+        "!dist/@types/arpadroid.config.d.ts.map",
+        "!dist/@types/**/*.test.d.mts",
+        "!dist/@types/**/*.test.d.mts.map",
+        "!dist/@types/**/tests/**",
+        "!dist/@types/types.compiled.d.ts",
+        "!dist/@types/types.d.ts",
+        "docs/CHANGELOG.md",
         "README.md",
         "LICENSE"
     ],
@@ -57,8 +74,8 @@
         "build:demo": "node ./demo/bundle.js --mode=production --verbose=true",
         "demo": "npm run build:dev & npm run start:demo",
         "dev": "npm run demo",
-        "lint": "eslint src/**/*.{js,mjs}",
-        "prepublishOnly": "npm run test && npm run lint && npm run build:demo",
+        "lint": "arpadroid-lint src",
+        "prepublishOnly": "npm run clean && npm run build && npm run check:types && npm run lint && npm test",
         "start:demo": "browser-sync start --server demo --files 'demo/**/*' --port 8080 --startPath /demo.html --no-notify",
         "start": "npm run demo",
         "build": "arpadroid-build --minify",
@@ -80,14 +97,17 @@
     "devDependencies": {
         "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5",
-        "sass": "^1.109.0",
+        "sass": "^2.3.0",
         "typescript": "^7.1.2"
     },
     "dependencies": {
-        "chokidar": "^5.0.0",
-        "glob": "^14.0.9",
+        "chokidar": "^6.0.1",
+        "glob": "^15.0.10",
         "lightningcss": "^1.33.0",
         "yargs": "^18.2.1"
+    },
+    "peerDependencies": {
+        "sass": "^2.3.0"
     },
     "peerDependenciesMeta": {
         "sass": {

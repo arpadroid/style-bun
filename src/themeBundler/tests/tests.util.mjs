@@ -1,6 +1,7 @@
 /**
  * @typedef {import('../themeBundler.mjs').default} ThemeBundler
  */
+/* eslint-disable security/detect-non-literal-fs-filename */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { expect, jest } from '@jest/globals';
 import { join } from 'path';
@@ -68,6 +69,10 @@ export async function verifyOutput(
     expect(spy).toHaveBeenCalledTimes(2);
 }
 
+/**
+ * Creates the common test output fixtures when missing.
+ * @returns {Promise<void>}
+ */
 export async function initializeTest() {
     if (!existsSync(outputDir)) {
         await mkdirSync(outputDir, { recursive: true });
@@ -89,6 +94,11 @@ export async function clearFileChange(file, change) {
     await writeFileSync(file, updatedContent, 'utf8');
 }
 
+/**
+ * Clears tracked test file changes.
+ * @param {{ file: string, changeText: string }[]} [changes] - Changes to clear.
+ * @returns {Promise<void>}
+ */
 export async function clearFileChanges(changes = fileChanges) {
     for (const file of changes) {
         const content = await readFileSync(file.file, 'utf8');

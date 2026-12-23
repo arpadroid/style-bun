@@ -4,6 +4,7 @@
  * @typedef {import('../common.types.js').BundleThemeArgsType} BundleThemeArgsType
  * @typedef {import('./themesBundler.types.js').StyleUpdateCallbackPayloadType} StyleUpdateCallbackPayloadType
  */
+/* eslint-disable security/detect-non-literal-fs-filename */
 
 import PATH from 'path';
 import fs from 'fs';
@@ -48,7 +49,6 @@ class ThemesBundler {
         if (Array.isArray(themes)) {
             themes.forEach(themeConfig => this._initializeTheme(themeConfig));
         }
-        /** @type {Promise<{ themes: ThemeBundler[], value: PromiseSettledResult<boolean>[] }>} */
         this.promise = Promise.allSettled(this.promises).then(response => {
             return Promise.resolve({ themes: this.themes, value: response });
         });

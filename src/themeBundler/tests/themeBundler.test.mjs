@@ -1,6 +1,4 @@
-/**
- * @jest-environment node
- */
+/* eslint-disable security/detect-non-literal-fs-filename */
 import fs, { existsSync, readFileSync, rmSync } from 'fs';
 import path from 'path';
 import ThemeBundler from '../themeBundler.mjs';
@@ -81,7 +79,7 @@ describe('ThemeBundler', () => {
                 'common.css'
             ];
             themeFiles.forEach(filePath => expect(existsSync(filePath)).toBe(true));
-            const baseNames = themeFiles.map(f => path.basename(f));
+            const baseNames = themeFiles.map(filePath => path.basename(filePath));
             filesToCheck.forEach(fileName => {
                 const hasFile = baseNames.includes(fileName);
                 expect(hasFile).toBe(true);

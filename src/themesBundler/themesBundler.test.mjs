@@ -1,6 +1,4 @@
-/**
- * @jest-environment node
- */
+/* eslint-disable security/detect-non-literal-fs-filename */
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, jest } from '@jest/globals';
 import path from 'path';
 import ThemesBundler from './themesBundler.mjs';
@@ -75,9 +73,9 @@ describe('ThemesBundler', () => {
         });
         await bundler.promise;
         expect(bundler.themes.length).toBe(8);
-        expect(bundler.themes.find(t => t.getName() === 'default')).toBeDefined();
-        expect(bundler.themes.find(t => t.getName() === 'dark')).toBeDefined();
-        const mobileConfig = bundler.themes.find(t => t.getName() === 'mobile')?.fileConfig;
+        expect(bundler.themes.find(theme => theme.getName() === 'default')).toBeDefined();
+        expect(bundler.themes.find(theme => theme.getName() === 'dark')).toBeDefined();
+        const mobileConfig = bundler.themes.find(theme => theme.getName() === 'mobile')?.fileConfig;
         expect(mobileConfig).toBeDefined();
         expect(mobileConfig.extension).toBe('css');
         expect(errorLog).toHaveBeenCalledWith(

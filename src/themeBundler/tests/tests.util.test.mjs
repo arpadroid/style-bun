@@ -1,9 +1,7 @@
-/**
- * @jest-environment node
- */
+/* eslint-disable security/detect-non-literal-fs-filename */
 import { existsSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'fs';
 import { initializeTest, commonThemeFile, outputDir, clearFileChange } from './tests.util.mjs';
-import { describe, it, test, expect, beforeAll, afterEach } from '@jest/globals';
+import { describe, it, expect, afterEach } from '@jest/globals';
 
 describe('tests.util', () => {
     describe('initializeTest', () => {

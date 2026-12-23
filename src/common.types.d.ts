@@ -3,3 +3,8 @@ export type BundleThemeArgsType = Record<string, any> & {
     mode?: 'development' | 'production';
     verbose?: boolean;
 };
+
+export type WatcherType = {
+    close: () => Promise<void> | void;
+    on: (eventName: 'change', callback: (filePath: string) => void) => WatcherType;
+};

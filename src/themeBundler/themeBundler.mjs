@@ -3,7 +3,9 @@
  * @typedef {import('./themeBundler.types.js').ThemeBundlerConfigType} ThemeBundlerConfigType
  * @typedef {import('../themesBundler/themesBundler.types.js').WriteStylesReturnType} WriteStylesReturnType
  * @typedef {import('../themesBundler/themesBundler.types.js').StyleUpdateCallbackType} StyleUpdateCallbackType
+ * @typedef {import('../common.types.js').WatcherType} WatcherType
  */
+/* eslint-disable security/detect-non-literal-fs-filename */
 import { glob } from 'glob';
 import PATH from 'path';
 import fs, { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from 'fs';
@@ -23,7 +25,9 @@ const VERBOSE = argv.verbose;
 class ThemeBundler {
     /** @type {ThemeBundlerConfigType} */
     _config = {};
-    /** @type {import('chokidar').FSWatcher[]} */
+    /** @type {WatcherType | undefined} */
+    watcher;
+    /** @type {WatcherType[]} */
     watchers = [];
 
     ///////////////////////////
@@ -243,6 +247,7 @@ class ThemeBundler {
 
     /**
      * Checks if SCSS support is available.
+     * @param {string} [packageName] - The Sass package to resolve.
      * @returns {boolean}
      */
     hasSassSupport(packageName = 'sass') {

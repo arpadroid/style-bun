@@ -1,6 +1,7 @@
 //////////////////////////////
 // #region Scss Theme Tests
 ///////////////////////////////
+/* eslint-disable security/detect-non-literal-fs-filename */
 
 import { existsSync, readFileSync } from 'node:fs';
 import ThemeBundler from '../themeBundler.mjs';

@@ -1,12 +1,12 @@
 # README - **_`@arpadroid/style-bun`_**
 
-![version](https://img.shields.io/badge/version-1.0.0-lightblue)
-![node version](https://img.shields.io/badge/node-%3E%3D16.0.0-lightyellow)
-![npm version](https://img.shields.io/badge/npm-%3E%3D8.0.0-pink)
+![version](https://img.shields.io/badge/version-0.0.1-lightblue)
+![node version](https://img.shields.io/badge/node-%3E%3D20.19.0-lightyellow)
+![npm version](https://img.shields.io/badge/npm-%3E%3D10.0.0-pink)
 
-> **_Links:_** &nbsp; [🚀 Quick Start](#quick-start) | [📐 How It Works](#how-it-works) | [🎨 Theme Toggling](#theme-toggling) | [�️ Development Setup](#development-setup) | [🚫 Error Handling](#error-handling) | [📖 API](docs/API.md) | [🤝 Contributing](#contributing) | [📝 Changelog](docs/CHANGELOG.md)
+> **_Links:_** [🚀 Quick Start](#quick-start) | [📐 How It Works](#how-it-works) | [📖 API](#api-reference) | [📝 Changelog](docs/CHANGELOG.md) | [🤝 Contributing](#contributing)
 
-> `@arpadroid/style-bun` is a powerful and flexible CSS/SCSS stylesheet bundler, designed for scalability, maintainability and developer experience. <br/> It supports big and small applications with CSS compilation, minification, and live reload.
+> `@arpadroid/style-bun` is a Node.js stylesheet bundler for multi-theme CSS and SCSS applications. It merges modular styles into one stylesheet per theme, with optional minification and file watching.
 
 <br/>
 
@@ -29,50 +29,51 @@
 ### Installation
 
 ```bash
-npm install @arpadroid/style-bun --save-dev
-# Optional for SCSS Support
-npm install sass --save-dev
+npm install --save-dev @arpadroid/style-bun
+# Optional for SCSS support
+npm install --save-dev sass
 ```
+
+Node.js 20.19 or newer and npm 10 or newer are required.
 
 ### Basic Usage
 
-Within your build script (e.g., `build.js`), set up the Themes Bundler as follows:
+Create a Node.js ESM build script, for example `build-styles.js`:
 
 ```javascript
-// Import dependencies.
 import { ThemesBundler } from '@arpadroid/style-bun';
-import yargs from 'yargs';
-import { hideBin } from 'yargs/helpers';
+import path from 'node:path';
 
-// Parse command line arguments.
-const argv = yargs(hideBin(process.argv)).argv;
 const cwd = process.cwd();
-
-const mode = argv.mode || 'development';
-const basePath = cwd + '/themes';
-
-// Instantiate bundler.
+const themesPath = path.join(cwd, 'themes');
 const bundler = new ThemesBundler({
-    themes: [{ path: `${basePath}/default` }, { path: `${basePath}/mobile` }],
-    patterns: ['{cwd}/components', '{cwd}/pages'],
-    minify: mode === 'production',
-    commonThemePath: basePath + '/common'
+    themes: [
+        { path: path.join(themesPath, 'default') },
+        { path: path.join(themesPath, 'dark') }
+    ],
+    patterns: [path.join(cwd, 'components'), path.join(cwd, 'pages')],
+    commonThemePath: path.join(themesPath, 'common'),
+    minify: process.argv.includes('--production')
 });
 
-// Wait until the bundler is ready.
-bundler.promise.then(async () => {
-    // Clean-up the output directory before compiling.
-    await bundler.cleanup();
-    // Bundle all themes.
-    await bundler.bundle();
-    // Watch all files for changes.
-    mode === 'development' && bundler.watch();
-});
+await bundler.initialize(process.argv.includes('--watch'));
 ```
+
+Run it with `node build-styles.js`, add `--production` to create minified files, or add `--watch` to rebuild after changes.
+
+### Subpath Import
+
+The focused class subpath is also public:
+
+```javascript
+import ThemesBundler from '@arpadroid/style-bun/themesBundler';
+```
+
+The package also exports `@arpadroid/style-bun/arpadroid.config` for `@arpadroid/module` build integration.
 
 ### Configuration
 
-See the [API Reference](docs/API.md) for full details on configuration options available in `ThemesBundler` and individual theme configs.
+See the [API Reference](#api-reference) for the supported `ThemesBundler` and theme configuration.
 
 ### 🗂️ Using `themesPath` ✅
 
@@ -303,22 +304,46 @@ Style Bun creates different output files depending on your build mode:
 
 <div id="development-setup"></div>
 
-## �️ Development Setup
-
-If you've cloned this project from GitHub:
+## 🛠️ Development Setup
 
 ```bash
 git clone https://github.com/arpadroid/style-bun.git
 cd style-bun
-npm install
-
-# Run the demo server with live reload:
-npm run demo
-
-# Or run individual commands:
-npm run bundle:dev  # Bundle CSS in development mode
-npm start           # Start the demo server
+npm ci
+npm run clean
+npm run build
+npm run check:types
+npm run lint
+npm test
 ```
+
+The demo can be run with `npm run demo`. The prepublish gate runs the clean, build, type, lint, and test sequence in the same installed environment.
+
+<div id="api-reference"></div>
+
+## 📖 API Reference
+
+### `ThemesBundler`
+
+- `new ThemesBundler(config)` creates the configured `ThemeBundler` instances.
+- `await bundler.promise` waits for all theme configuration files to load.
+- `await bundler.initialize(watch = false)` cleans outputs, bundles themes, and optionally starts watchers.
+- `await bundler.bundle()` bundles the common theme and every configured theme.
+- `bundler.getTheme(name)` returns a configured theme by its directory name.
+- `bundler.watch()` starts theme, common-theme, and pattern watchers.
+- `await bundler.cleanup()` removes generated theme files and closes watchers.
+
+Important `ThemesBundler` options are `themes`, `themesPath`, `patterns`, `commonThemePath`, `exportPath`, `minify`, and `watchCallback`.
+
+### `ThemeBundler`
+
+The root export includes `ThemeBundler` for direct single-theme use. A theme directory normally contains a `[themeName].config.js` file and an `includes` array of extensionless stylesheet paths. Supported theme options include `path`, `extension` (`css` or `scss`), `includes`, `target`, `minifiedTarget`, `patterns`, `baseTheme`, `commonThemeFile`, `exportPath`, and `verbose`.
+
+## 📦 Package Surface
+
+The package is ESM-only and has no documented initialization side effects. Runtime exports are `@arpadroid/style-bun`, `@arpadroid/style-bun/themesBundler`, and `@arpadroid/style-bun/arpadroid.config`. Generated TypeScript declarations ship for the root and `themesBundler` entry points.
+
+`chokidar`, `glob`, `lightningcss`, and `yargs` are runtime dependencies. `sass` is an optional peer dependency and is only needed when `extension` is `scss`.
 
 <br/>
 
@@ -380,12 +405,9 @@ Ensure pattern-matched files follow the naming convention:
 
 - **[SASS](https://sass-lang.com/)** - SCSS preprocessing and compilation (install separately if needed)
 
-### Development Dependencies
+### Development Tooling
 
-- **[Browser Sync](https://browsersync.io/)** - Live reload development server
-- **[Jest](https://jestjs.io/)** - Testing framework
-- **[Babel Jest](https://babeljs.io/docs/babel-jest)** - ES6+ transpilation for tests
-- **[ESLint](https://eslint.org/)** - Code linting and formatting
+`@arpadroid/module` supplies the build, type-check, lint, and Jest commands used by this repository. It is a development-only dependency; consumers receive the compiled package without a runtime dependency on it.
 
 <br/>
 
@@ -395,14 +417,16 @@ Ensure pattern-matched files follow the naming convention:
 
 This project has specific architectural goals. If you'd like to contribute:
 
-1. **[Open an issue](https://github.com/arpadroid/module/issues/new)** describing your proposal
+1. **[Open an issue](https://github.com/arpadroid/style-bun/issues/new)** describing your proposal
 2. Wait for maintainer feedback before coding
 3. PRs without prior discussion may be closed
 
-**[Bug reports](https://github.com/arpadroid/module/issues/new)** are always welcome!
+**[Bug reports](https://github.com/arpadroid/style-bun/issues/new)** are always welcome.
 
-<br/>
+## 📝 Release Notes
+
+The 0.0.1 release is the first stable API. There are no migration steps from an earlier major release. See [CHANGELOG](docs/CHANGELOG.md) for release details.
 
 ## 📄 License
 
-MIT License - see LICENSE file for details.
+MIT License - see [LICENSE](LICENSE) for details.

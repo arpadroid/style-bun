@@ -3,7 +3,7 @@
     "description": "A stylesheet bundler for multi-theme applications focusing on scalability and developer experience.",
     "author": "Andres Vaquero / @arpadroid",
     "type": "module",
-    "version": "0.0.2",
+    "version": "1.1.0",
     "publishConfig": {
         "access": "public"
     },
@@ -112,5 +112,10 @@
         "sass": {
             "optional": true
         }
+    },
+    "allowScripts": {
+        "file:../../../module": true,
+        "@parcel/watcher": true,
+        "jest-console-group-reporter": true
     }
 }

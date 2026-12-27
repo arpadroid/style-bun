@@ -74,7 +74,7 @@
         "demo": "npm run build:dev & npm run start:demo",
         "dev": "npm run demo",
         "lint": "arpadroid-lint src",
-        "prepublishOnly": "npm run clean && npm run build && npm run check:types && npm run lint && npm test",
+        "prepublishOnly": "arpadroid-prepublish",
         "start:demo": "browser-sync start --server demo --files 'demo/**/*' --port 8080 --startPath /demo.html --no-notify",
         "start": "npm run demo",
         "build": "arpadroid-build --minify",
@@ -85,6 +85,9 @@
         "test:coverage": "npm test -- --coverage",
         "build:types": "tsc --declaration --emitDeclarationOnly --outDir dist",
         "clean": "arpadroid-clean",
+        "clean:projects": "arpadroid-clean-projects",
+        "install:projects": "arpadroid-install-projects",
+        "update:projects": "arpadroid-update-projects",
         "check:types": "arpadroid-check-types",
         "initialize": "arpadroid-initialize"
     },
@@ -101,7 +104,7 @@
     },
     "dependencies": {
         "chokidar": "^6.0.1",
-        "glob": "^15.0.10",
+        "glob": "^15.0.16",
         "lightningcss": "^1.33.0",
         "yargs": "^18.2.1"
     },

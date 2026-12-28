@@ -98,6 +98,7 @@
     },
     "devDependencies": {
         "@arpadroid/module": "file:../module",
+        "@babel/core": "^8.1.9",
         "@babel/preset-env": "^8.1.5",
         "sass": "^2.3.0",
         "typescript": "^7.1.2"

@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/0.0.1/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.3] - 2026-12-30
+
+### Changed
+
+- Synchronized every package version at `1.1.3`.
+- Replaced local development file references with registry-resolvable ranges: `@arpadroid/module` at `^1.1.2` and other internal packages at `^1.1.0`.
+
+## [1.1.2] - 2026-12-30
+
+### Changed
+
+- Synchronized the package and internal Arpadroid requirements with the coordinated `1.1.2` suite release.
+
+## [1.1.1] - 2026-12-30
+
+### Changed
+
+- Synchronized the package version and release metadata with the coordinated Arpadroid `1.1.1` suite release.
+
 ## [1.1.0] - 2026-12-25
 
 ### Changed

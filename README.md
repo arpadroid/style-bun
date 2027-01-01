@@ -4,9 +4,27 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D20.19.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.0.0-pink)
 
-> **_Links:_** [🚀 Quick Start](#quick-start) | [📐 How It Works](#how-it-works) | [📖 API](#api-reference) | [📝 Changelog](docs/CHANGELOG.md) | [🤝 Contributing](#contributing)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/style-bun) | 📝 [Changelog](docs/CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/style-bun/issues) | 🤝 [Contributing](#contributing)
 
 > `@arpadroid/style-bun` is a Node.js stylesheet bundler for multi-theme CSS and SCSS applications. It merges modular styles into one stylesheet per theme, with optional minification and file watching.
+
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Features](#-features)
+- [Quick Start](#quick-start)
+- [How it Works](#how-it-works)
+- [Theme Toggling](#theme-toggling)
+- [Development Setup](#development-setup)
+- [API Reference](#api-reference)
+- [Package Surface](#-package-surface)
+- [Error Handling](#error-handling)
+- [Dependencies](#dependencies)
+- [Contributing](#contributing)
+- [Release Notes](#-release-notes)
+- [License](#-license)
+
+</details>
 
 <br/>
 
@@ -47,10 +65,7 @@ import path from 'node:path';
 const cwd = process.cwd();
 const themesPath = path.join(cwd, 'themes');
 const bundler = new ThemesBundler({
-    themes: [
-        { path: path.join(themesPath, 'default') },
-        { path: path.join(themesPath, 'dark') }
-    ],
+    themes: [{ path: path.join(themesPath, 'default') }, { path: path.join(themesPath, 'dark') }],
     patterns: [path.join(cwd, 'components'), path.join(cwd, 'pages')],
     commonThemePath: path.join(themesPath, 'common'),
     minify: process.argv.includes('--production')
@@ -230,6 +245,7 @@ Style Bun creates different output files depending on your build mode:
 <!-- Production -->
 <link rel="stylesheet" href="themes/dark/dark.min.css" />
 ```
+
 <br/>
 
 <div id="theme-toggling"></div>
